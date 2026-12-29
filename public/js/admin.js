@@ -53,7 +53,7 @@
   };
   const fill = (tpl, vars) => String(tpl).replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m));
   const waLink = (phone, text) => `https://wa.me/${phone}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
-  const waVars = (extra) => ({ ep: state.cfg.ep.title, site: location.origin, ...extra });
+  const waVars = (extra) => ({ ep: state.cfg.ep.title, site: (state.cfg.siteUrl || location.origin).replace(/\/+$/, ''), ...extra });
 
   let toastTimer;
   function toast(msg) {

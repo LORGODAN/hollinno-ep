@@ -5,6 +5,10 @@
  * Cover: public/assets/cover.jpg (to change it, replace that file or point `ep.cover` below at a new one).
  */
 module.exports = {
+  // The public address fans open. Used in WhatsApp messages and on the poster, so the link is the same no matter
+  // which device or address the admin is using. Must be the https address Render shows for the site.
+  siteUrl: 'https://hollinno-ep.onrender.com',
+
   artist: {
     name: 'Hollinno', // as written by the client; change it here if the spelling is different
     tagline: 'Sweet afro melodies that carry you from dreams to reality.',

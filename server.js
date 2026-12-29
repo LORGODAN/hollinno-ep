@@ -251,8 +251,8 @@ app.get(
 );
 
 app.get('/api/config', (req, res) => {
-  const { artist, ep, theme, payment, socials, messages, poweredBy } = config;
-  res.json({ artist, ep, theme, payment, socials, messages, poweredBy });
+  const { artist, ep, theme, payment, socials, messages, poweredBy, siteUrl } = config;
+  res.json({ artist, ep, theme, payment, socials, messages, poweredBy, siteUrl });
 });
 
 app.post(

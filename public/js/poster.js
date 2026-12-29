@@ -17,6 +17,8 @@
     el: {},
   };
 
+  const siteUrl = () => (S.cfg.siteUrl || location.origin).replace(/\/+$/, '');
+  const siteHost = () => siteUrl().replace(/^https?:\/\//, '');
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const firstName = (n) => String(n || '').trim().split(/\s+/)[0] || '';
   const slug = (s) => String(s || 'poster').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'poster';
@@ -126,8 +128,8 @@
     ctx.font = `500 40px ${SANS}`;
     ctx.fillText('Stream and download at', 272, 1775);
     ctx.fillStyle = '#ededed';
-    fitFont(ctx, location.host, 718, 58, '700', SANS);
-    ctx.fillText(location.host, 272, 1845);
+    fitFont(ctx, siteHost(), 718, 58, '700', SANS);
+    ctx.fillText(siteHost(), 272, 1845);
   }
 
   function schedule() {
@@ -203,7 +205,7 @@
     try {
       await navigator.share({
         files: [file],
-        text: `I just got ${S.cfg.ep.title} by ${S.cfg.artist.name}. Get yours: ${location.origin}`,
+        text: `I just got ${S.cfg.ep.title} by ${S.cfg.artist.name}. Get yours: ${siteUrl()}`,
       });
     } catch (e) {
       if (e && e.name !== 'AbortError') S.toast('Could not open sharing. Use Download poster instead.');
